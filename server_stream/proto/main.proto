@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package server_stream;
+
+//proto/generated_code == destination of generated file;
+//stream_package = package name present inside generated file;
+option go_package = "proto/generated_code;stream_package";
+
+service MathServices {
+    //unary grpc service
+    rpc AddInteger(GetIntegers) returns (AddedIntergers);
+    
+    //server side stream
+    rpc ServerStreamFibonacci(GetN) returns (stream SendN);
+
+    //client side stream;
+    rpc ClientStreamGetSum(stream GetN) returns (SendSum);
+
+    //bidirectional stream
+    rpc RealTimeChat(stream ChatMessage) returns (stream ChatMessage);
+}
+
+message ChatMessage{
+    string Message = 1;
+}
+
+message SendSum {
+    int32 sum = 1;
+}
+message GetN {
+    int32 N = 1;
+}
+
+message SendN {
+    int32 CurrentNumber = 1;
+}
+
+message GetIntegers {
+    int32 First = 1;
+    int32 Second = 2;
+}
+
+message AddedIntergers {
+    int32 Result = 1;
+}
